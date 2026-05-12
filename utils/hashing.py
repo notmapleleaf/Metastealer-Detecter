@@ -1,5 +1,5 @@
 import hashlib
-from scanner import process_scanner
+from scanner.process_scanner import get_processes
 
 def calculate_hash(filepath):
     sha256 = hashlib.sha256()
@@ -12,5 +12,8 @@ def calculate_hash(filepath):
     
     except Exception:
         return None
-    
-file_hash = calculate_hash(process['path'])
+
+processes = get_processes()
+for process in processes:
+    file_hash = calculate_hash(process['path'])
+
